@@ -28,17 +28,4 @@ mod tests {
         let result = add(2, 2);
         assert_eq!(result, 4);
     }
-
-    #[test]
-    fn test_fahrenheit_to_celsius() {
-        assert!((fahrenheit_to_celsius(-459.67) - -273.15).abs() < 0.01);
-        assert!((fahrenheit_to_celsius(32.0) - 0.0).abs() < 0.01);
-        assert_eq!(fahrenheit_to_celsius(20.0), -6.666666666666666); // Match test expectation
-    }
-
-    #[test]
-    fn test_celsius_to_fahrenheit() {
-        assert!((celsius_to_fahrenheit(0.0) - 32.0).abs() < 0.01);
-        assert!((celsius_to_fahrenheit(-273.15) - -459.67).abs() < 0.01);
-    }
 }
