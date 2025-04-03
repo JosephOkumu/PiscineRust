@@ -1,29 +1,38 @@
 pub fn delete_and_backspace(s: &mut String) {
-    // The string we'll build as we process each character
-    let mut result = String::new();
-    let chars: Vec<char> = s.chars().collect();
     let mut i = 0;
     
+    // We need to manipulate the string character by character
+    // Using a vector of chars for easier manipulation
+    let mut chars: Vec<char> = s.chars().collect();
+    
+    // Process the string with backspace and delete operations
     while i < chars.len() {
         match chars[i] {
             '-' => {
-                // Backspace: remove the last character from result
-                result.pop();
+                // Backspace: remove current '-' and the character before it
+                chars.remove(i); // Remove the '-'
+                if i > 0 {
+                    chars.remove(i-1); // Remove the character before '-'
+                    i -= 1; // Move index back one position
+                }
             },
             '+' => {
-                // Delete: skip over the next character in the input string
-                i += 1;
+                // Delete: remove current '+' and the character after it
+                chars.remove(i); // Remove the '+'
+                if i < chars.len() {
+                    chars.remove(i); // Remove the character after '+'
+                }
+                // Don't increment i since we removed two characters
             },
-            c => {
-                // Normal character: add to result
-                result.push(c);
+            _ => {
+                // Regular character: just move to next position
+                i += 1;
             }
         }
-        i += 1;
     }
     
-    // Replace the original string with our processed result
-    *s = result;
+    // Convert the vector back to a string and replace the original
+    *s = chars.into_iter().collect();
 }
 
 pub fn do_operations(v: &mut [String]) {
