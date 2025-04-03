@@ -1,3 +1,11 @@
+/*
+Create 2 functions:
+- delete_and_backspace: receives the borrowed string and processes it. '-' represents the backspace and '+' represents the delete key,
+so that "helll-o" and "he+lllo" are both converted to "hello". The function should modify the string in place, the '-' and '+' are consumed during the process.
+- do_operations: which borrows a Vector of string literals representing simple addition and subtraction operations. The function should
+replace the operations with the results i.e. ["2+2", "3+2", "10-3", "5+5"] should be converted to ["4", "5", "7", "10"].
+*/
+
 use std::char;
 
 pub fn delete_and_backspace(s: &mut String) {
@@ -83,3 +91,44 @@ fn parse_string(s: String) -> String {
         _ => panic!("Can't do the expression"),
     }
 }
+
+// fn delete_and_backspace_v2(s: &mut String)
+
+/* pub fn delete_and_backspace_v2(s: &mut String) {
+    // stpp--+k++eqring
+    // stp__-__+__qring
+    // stp-+qring
+    // st____ring
+    // string
+    // first if the string only contains '+' or '-' return an empty string
+    if s.replace('+', "").replace('-', "").len() == 0 {
+        *s = "".to_string();
+        return;
+    }
+    let mut chars = s.chars().collect::<Vec<char>>();
+    let mut i = 1;
+    while i < chars.len() {
+        // create an new string with the chars different from ' '
+        let res = chars.iter().filter(|c| **c != ' ').collect::<String>();
+        println!("res: {}", res);
+        if !res.contains('-') && !res.contains('+') {
+            *s = res;
+            return;
+        }
+        // stpp--+k++eqring
+        // stp__-__+__qring
+        if i - 1 > 0 && chars[i] == '-' && chars[i - 1].is_alphabetic() {
+            chars[i] = ' ';
+            chars[i - 1] = ' ';
+            println!("chars-: {:?}", chars);
+        }
+        if i + 1 < chars.len() && chars[i] == '+' && chars[i + 1].is_alphabetic() {
+            chars[i] = ' ';
+            chars[i + 1] = ' ';
+            println!("chars+: {:?}", chars);
+        }
+        i += 1;
+        println!("chars after: {:?}", chars);
+    }
+}
+*/
