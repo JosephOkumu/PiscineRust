@@ -6,53 +6,42 @@ pub fn delete_and_backspace(s: &mut String) {
     while i < chars.len() {
         match chars[i] {
             '-' => {
-                // Backspace: remove the previous character if one exists
-                if !result.is_empty() {
-                    result.pop();
-                }
+                // Backspace: remove the last character from result if possible
+                result.pop();
             },
             '+' => {
-                // Delete: skip the next character if one exists
+                // Delete: skip the next character (don't add it to result)
                 i += 1;
             },
             c => {
-                // Regular character: add to result
+                // Normal character: add to result
                 result.push(c);
             }
         }
         i += 1;
     }
     
-    // Replace the original string content with our processed result
-    s.clear();
-    s.push_str(&result);
+    // Replace the content of the original string with our processed result
+    *s = result;
 }
 
 pub fn do_operations(v: &mut [String]) {
     for string in v.iter_mut() {
-        // Find the operator position
-        let op_pos = string.find(|c| c == '+' || c == '-');
-        
-        if let Some(pos) = op_pos {
-            // Split the string at the operator position
-            let operator = string.chars().nth(pos).unwrap();
-            let left = &string[..pos];
-            let right = &string[pos+1..];
+        if let Some(index) = string.find(|c| c == '+' || c == '-') {
+            let operator = string.chars().nth(index).unwrap();
+            let left = &string[..index];
+            let right = &string[index+1..];
             
-            // Parse the operands
-            let left_num: i32 = left.parse().unwrap_or(0);
-            let right_num: i32 = right.parse().unwrap_or(0);
+            let left_num: i32 = left.parse().unwrap();
+            let right_num: i32 = right.parse().unwrap();
             
-            // Perform the operation
             let result = match operator {
                 '+' => left_num + right_num,
                 '-' => left_num - right_num,
-                _ => 0, // Shouldn't happen given our check above
+                _ => unreachable!(),
             };
             
-            // Replace the string with the result
-            string.clear();
-            string.push_str(&result.to_string());
+            *string = result.to_string();
         }
     }
 }
