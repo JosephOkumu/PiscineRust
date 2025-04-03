@@ -1,67 +1,44 @@
 pub fn delete_and_backspace(s: &mut String) {
-    let cvec: Vec<char> = s.chars().collect();
-    let mut nvec :Vec<char> = Vec::new();
-    let mut minus = 0;
-    let mut plus = 0;
-    for ch in cvec {
-        if ch != '-' {
-            nvec.push(ch);
-        }
-        else if ch == '-' {
-            minus += 1;
-        }
-        while minus > 0 {
-            nvec.pop();
-            minus -= 1;
-        }
-    }
-    let mut nvec2 : Vec<char> = Vec::new();
-    for ch in nvec.iter().rev() {
-        if ch != &'+' {
-            nvec2.push(*ch);
-        }
-        else if ch == &'+' {
-            plus += 1;
-        }
-        while plus > 0 {
-            nvec2.pop();
-            plus -= 1;
-        }
-    }
-    s.clear();
-    s.extend(nvec2.iter().rev());
-}
-
-fn transform_vec(v: &Vec<String>) -> Vec<String> {
-    let mut res = Vec::new();
-    for s in v {
-        let mut temp = String::new();
-        for c in s.chars() {
-            if c == '+' || c == '-' {
-                if !temp.is_empty() {
-                    res.push(temp);
-                    temp = String::new();
+    let chars: Vec<char> = s.chars().collect();
+    let mut result = String::new();
+    let mut i = 0;
+    while i < chars.len() {
+        match chars[i] {
+            '-' => {
+                result.pop(); // Backspace: remove last character in the output.
+                i += 1;
+            },
+            '+' => {
+                // Count consecutive '+' operators.
+                let mut count = 0;
+                while i < chars.len() && chars[i] == '+' {
+                    count += 1;
+                    i += 1;
                 }
-                res.push(c.to_string());
-            } else {
-                temp.push(c);
+                // Skip the next `count` characters (delete operation).
+                i += count;
+            },
+            c => {
+                result.push(c);
+                i += 1;
             }
         }
-        if !temp.is_empty() {
-            res.push(temp);
-        }
     }
-    res
+    *s = result;
 }
-pub fn do_operations(v: &mut Vec<String>) {
-    let splt_vec = transform_vec(v);
-    v.clear();
-    for (i, ch) in splt_vec.iter().enumerate() {
-        if ch == "+" {
-            v.push((splt_vec[i-1].parse::<i32>().unwrap() + splt_vec[i+1].parse::<i32>().unwrap()).to_string());
-        }
-        else if ch == "-" {
-            v.push((splt_vec[i-1].parse::<i32>().unwrap() - splt_vec[i+1].parse::<i32>().unwrap()).to_string());
+
+pub fn do_operations(v: &mut [String]) {
+    for s in v.iter_mut() {
+        if let Some(op_pos) = s.find(|c: char| c == '+' || c == '-') {
+            let (left, right) = s.split_at(op_pos);
+            let x = left.trim().parse::<i32>().unwrap_or(0);
+            let y = right[1..].trim().parse::<i32>().unwrap_or(0);
+            
+            *s = match s.chars().nth(op_pos) {
+                Some('+') => (x + y).to_string(),
+                Some('-') => (x - y).to_string(),
+                _ => s.clone(),
+            };
         }
     }
 }
