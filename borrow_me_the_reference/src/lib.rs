@@ -1,7 +1,8 @@
 pub fn delete_and_backspace(s: &mut String) {
+    // The string we'll build as we process each character
     let mut result = String::new();
-    let mut i = 0;
     let chars: Vec<char> = s.chars().collect();
+    let mut i = 0;
     
     while i < chars.len() {
         match chars[i] {
@@ -10,21 +11,18 @@ pub fn delete_and_backspace(s: &mut String) {
                 result.pop();
             },
             '+' => {
-                // Delete: skip the next character
+                // Delete: skip over the next character in the input string
                 i += 1;
-                // Check bounds to avoid index out of bounds
-                if i >= chars.len() {
-                    break;
-                }
             },
             c => {
-                // Regular character: add to result
+                // Normal character: add to result
                 result.push(c);
             }
         }
         i += 1;
     }
     
+    // Replace the original string with our processed result
     *s = result;
 }
 
