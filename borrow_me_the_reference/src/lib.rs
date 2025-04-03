@@ -1,27 +1,30 @@
 pub fn delete_and_backspace(s: &mut String) {
     let mut result = String::new();
-    let chars: Vec<char> = s.chars().collect();
     let mut i = 0;
+    let chars: Vec<char> = s.chars().collect();
     
     while i < chars.len() {
         match chars[i] {
             '-' => {
-                // Backspace: remove the last character from result if possible
+                // Backspace: remove the last character from result
                 result.pop();
             },
             '+' => {
-                // Delete: skip the next character (don't add it to result)
+                // Delete: skip the next character
                 i += 1;
+                // Check bounds to avoid index out of bounds
+                if i >= chars.len() {
+                    break;
+                }
             },
             c => {
-                // Normal character: add to result
+                // Regular character: add to result
                 result.push(c);
             }
         }
         i += 1;
     }
     
-    // Replace the content of the original string with our processed result
     *s = result;
 }
 
