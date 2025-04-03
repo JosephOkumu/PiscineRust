@@ -7,7 +7,7 @@ pub fn is_ascii(v: &str) -> bool {
 }
 
 pub fn contains(v: &str, pat: &str) -> bool {
-    v.windows(pat.len()).any(|window| window == pat)
+    v.contains(pat)
 }
 
 pub fn split_at(v: &str, index: usize) -> (&str, &str) {
