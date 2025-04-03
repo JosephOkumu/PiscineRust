@@ -14,9 +14,6 @@ pub fn delete_and_backspace(s: &mut String) {
             '+' => {
                 // Delete: skip the next character if one exists
                 i += 1;
-                if i >= chars.len() {
-                    break;
-                }
             },
             c => {
                 // Regular character: add to result
