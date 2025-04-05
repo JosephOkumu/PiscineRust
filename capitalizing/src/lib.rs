@@ -10,24 +10,21 @@ pub fn capitalize_first(input: &str) -> String {
 }
 
 pub fn title_case(input: &str) -> String {
-    input
-        .split_whitespace()
-        .map(|word| capitalize_first(word))
-        .collect::<Vec<String>>()
-        .join(" ")
-}
-
-pub fn change_case(input: &str) -> String {
-    input
-        .chars()
-        .map(|c| {
-            if c.is_uppercase() {
-                c.to_lowercase().collect::<String>()
-            } else if c.is_lowercase() {
-                c.to_uppercase().collect::<String>()
-            } else {
-                c.to_string()
-            }
-        })
-        .collect()
+    // This handles any whitespace characters properly
+    let mut result = String::new();
+    let mut capitalize_next = true;
+    
+    for c in input.chars() {
+        if c.is_whitespace() {
+            result.push(' ');  // Replace any whitespace with a single space
+            capitalize_next = true;
+        } else if capitalize_next {
+            result.push_str(&c.to_uppercase().collect::<String>());
+            capitalize_next = false;
+        } else {
+            result.push(c);
+        }
+    }
+    
+    result
 }
