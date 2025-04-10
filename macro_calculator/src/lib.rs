@@ -5,11 +5,11 @@ use json::object;
 pub struct Food {
     #[allow(dead_code)] // Allows the 'name' field to be unused without warning
     pub name: String, // Name of the food
-    pub calories: [String; 2], 
-    pub proteins: f64, /
-    pub fats: f64, 
-    pub carbs: f64, 
-    pub nbr_of_portions: f64, 
+    pub calories: [String; 2], // Energy values in kJ and kcal
+    pub proteins: f64, // Amount of protein per portion
+    pub fats: f64, // Amount of fats per portion
+    pub carbs: f64, // Amount of carbs per portion
+    pub nbr_of_portions: f64, // Number of portions consumed
 }
 
 // Function to calculate total macros for a list of foods
