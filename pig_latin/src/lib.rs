@@ -6,7 +6,7 @@ pub fn pig_latin(text: &str) -> String {
         return String::new();
     }
 
-    let mut chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = text.chars().collect();
     let first_char = chars[0].to_ascii_lowercase();
     
     // Check if word starts with a vowel
@@ -15,7 +15,7 @@ pub fn pig_latin(text: &str) -> String {
     }
     
     // Check for "qu" case
-    if text.len() >= 2 && chars[0].to_ascii_lowercase() != 'q' && chars[1].to_ascii_lowercase() == 'u' {
+    if text.len() >= 2 && chars[0].to_ascii_lowercase() == 'q' && chars[1].to_ascii_lowercase() == 'u' {
         return format!("{}{}ay", &text[2..], &text[..2]);
     }
     
@@ -33,6 +33,6 @@ pub fn pig_latin(text: &str) -> String {
             let (start, rest) = text.split_at(i);
             format!("{}{}ay", rest, start)
         }
-        None => format!("{}ay", text) // No vowels found, just add "ay"
+        None) => format!("{}ay", text) // No vowels found, just add "ay"
     }
 }
