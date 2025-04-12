@@ -1,42 +1,44 @@
 pub fn pig_latin(text: &str) -> String {
-    let vowels = ['a', 'e', 'i', 'o', 'u'];
+    let mut result: String = text.to_string();
+    if let Some(letter) = result.chars().next() {
+        let letter: char = letter.to_ascii_lowercase();
+        match letter {
+            'a' | 'e' | 'i' | 'o' | 'u' => result += "ay",
+            _ if result.chars().nth(1) == Some('q') && result.chars().nth(2) == Some('u') => {
+                let mut initial: String = String::new();
+                for (index, value) in result.chars().enumerate() {
+                    if value == 'u' {
+                        initial.push(value);
+                        result = result[index+1..].to_string();
+                        break
+                    }else {
+                        initial.push(value)
+                    }
+                }
+                initial.push_str("ay");
+                result += &initial
+            },
+            _ => {
+                let mut initial : String = String::new();
+                for (index, value) in result.chars().enumerate() {
+                    if is_vowel(value) {
+                        result = result[index..].to_string();
+                        break
+                    }else {
+                        initial.push(value)
+                    }
+                }
+                initial.push_str("ay");
+                result += &initial
+            }
+        };
+    };
+    result
+}
 
-    // Handle empty string
-    if text.is_empty() {
-        return String::new();
-    }
-
-    let chars: Vec<char> = text.chars().collect();
-    let first_char = chars[0].to_ascii_lowercase();
-
-    // Rule 1: Word starts with a vowel
-    if vowels.contains(&first_char) {
-        return format!("{}ay", text);
-    }
-
-    // Rule 2: Check for consonant followed by "qu"
-    if text.len() >= 3 && chars[1].to_ascii_lowercase() == 'q' && chars[2].to_ascii_lowercase() == 'u' {
-        return format!("{}{}ay", &text[3..], &text[..3]);
-    }
-    // Check for "qu" at start
-    if text.len() >= 2 && chars[0].to_ascii_lowercase() == 'q' && chars[1].to_ascii_lowercase() == 'u' {
-        return format!("{}{}ay", &text[2..], &text[..2]);
-    }
-
-    // Rule 3: Consonant-starting word
-    let mut vowel_index = None;
-    for (i, c) in chars.iter().enumerate() {
-        if vowels.contains(&c.to_ascii_lowercase()) {
-            vowel_index = Some(i);
-            break;
-        }
-    }
-
-    match vowel_index {
-        Some(i) => {
-            let (start, rest) = text.split_at(i);
-            format!("{}{}ay", rest, start)
-        }
-        None => format!("{}ay", text), // No vowels, just add "ay"
+fn is_vowel(s: char) -> bool {
+    match s.to_ascii_lowercase() {
+        'a' | 'e' | 'i' | 'o' | 'u' => return true,
+        _ => return false,
     }
 }
