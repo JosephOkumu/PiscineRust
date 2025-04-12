@@ -9,31 +9,46 @@ pub fn pig_latin(text: &str) -> String {
         matches!(c.to_ascii_lowercase(), 'a' | 'e' | 'i' | 'o' | 'u')
     }
 
-    // Get the first character
-    let first_char = text.chars().next().unwrap();
-    
-    // Case 1: Word begins with a vowel
-    if is_vowel(first_char) {
-        return format!("{}ay", text);
-    }
-    
     // Convert to chars for easier processing
     let chars: Vec<char> = text.chars().collect();
     let len = chars.len();
     
-    // Check for the "qu" special case
+    // Case 1: Word begins with a vowel
+    if len > 0 && is_vowel(chars[0]) {
+        return format!("{}ay", text);
+    }
+    
+    // Build the result
+    let mut result = String::new();
+    
+    // Special case for words starting with "qu"
     if len >= 2 && chars[0] == 'q' && chars[1] == 'u' {
-        let mut result = String::new();
-        // Start from the third character (index 2)
         for i in 2..len {
             result.push(chars[i]);
         }
-        // Add "quay" at the end
         result.push_str("quay");
         return result;
     }
     
-    // Find the position of the first vowel
+    // Handle the case where a consonant is followed by "qu"
+    if len >= 3 && !is_vowel(chars[0]) && chars[1] == 'q' && chars[2] == 'u' {
+        // Start with the "qu"
+        result.push('q');
+        result.push('u');
+        
+        // Add the rest of the word after "qu"
+        for i in 3..len {
+            result.push(chars[i]);
+        }
+        
+        // Add the first consonant and "ay"
+        result.push(chars[0]);
+        result.push_str("ay");
+        
+        return result;
+    }
+    
+    // Standard consonant case: find the first vowel
     let mut first_vowel_pos = len; // Default to end of string if no vowel found
     for i in 0..len {
         if is_vowel(chars[i]) {
@@ -46,9 +61,6 @@ pub fn pig_latin(text: &str) -> String {
     if first_vowel_pos == len {
         return format!("{}ay", text);
     }
-    
-    // Build the resulting string
-    let mut result = String::new();
     
     // Add the part of the word starting from the first vowel
     for i in first_vowel_pos..len {
