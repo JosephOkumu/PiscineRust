@@ -21,21 +21,29 @@ pub fn pig_latin(text: &str) -> String {
     let chars: Vec<char> = text.chars().collect();
     let len = chars.len();
     
+    // Check for the "qu" special case
+    if len >= 2 && chars[0] == 'q' && chars[1] == 'u' {
+        let mut result = String::new();
+        // Start from the third character (index 2)
+        for i in 2..len {
+            result.push(chars[i]);
+        }
+        // Add "quay" at the end
+        result.push_str("quay");
+        return result;
+    }
+    
     // Find the position of the first vowel
-    let mut first_vowel_pos = 0;
+    let mut first_vowel_pos = len; // Default to end of string if no vowel found
     for i in 0..len {
         if is_vowel(chars[i]) {
-            // Handle the special case of 'qu'
-            if i > 0 && chars[i-1] == 'q' && chars[i] == 'u' {
-                continue;
-            }
             first_vowel_pos = i;
             break;
         }
     }
     
     // If no vowel is found, move the entire word and add 'ay'
-    if first_vowel_pos == 0 {
+    if first_vowel_pos == len {
         return format!("{}ay", text);
     }
     
