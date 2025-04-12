@@ -1,34 +1,59 @@
 pub fn pig_latin(text: &str) -> String {
-    let vowels = ['a', 'e', 'i', 'o', 'u'];
-    let mut chars = text.chars().peekable();
-    let mut consonant_cluster = String::new();
-
-    // Check if the word starts with a vowel
-    if let Some(&first_char) = chars.peek() {
-        if vowels.contains(&first_char.to_ascii_lowercase()) {
-            return format!("{}ay", text);
-        }
+    // Empty string case
+    if text.is_empty() {
+        return String::new();
     }
 
-    // Collect the consonant cluster
-    while let Some(&c) = chars.peek() {
-        let lower_c = c.to_ascii_lowercase();
-        if vowels.contains(&lower_c) {
+    // Helper function to check if a character is a vowel
+    fn is_vowel(c: char) -> bool {
+        matches!(c.to_ascii_lowercase(), 'a' | 'e' | 'i' | 'o' | 'u')
+    }
+
+    // Get the first character
+    let first_char = text.chars().next().unwrap();
+    
+    // Case 1: Word begins with a vowel
+    if is_vowel(first_char) {
+        return format!("{}ay", text);
+    }
+    
+    // Convert to chars for easier processing
+    let chars: Vec<char> = text.chars().collect();
+    let len = chars.len();
+    
+    // Find the position of the first vowel
+    let mut first_vowel_pos = 0;
+    for i in 0..len {
+        if is_vowel(chars[i]) {
+            // Handle the special case of 'qu'
+            if i > 0 && chars[i-1] == 'q' && chars[i] == 'u' {
+                continue;
+            }
+            first_vowel_pos = i;
             break;
         }
-        consonant_cluster.push(chars.next().unwrap());
-        // Check for "qu" case
-        if consonant_cluster.ends_with('q') || consonant_cluster.ends_with('Q') {
-            if let Some(&next_char) = chars.peek() {
-                if next_char.to_ascii_lowercase() == 'u' {
-                    consonant_cluster.push(chars.next().unwrap());
-                }
-            }
-        }
     }
-
-    // The rest of the word after the consonant cluster
-    let rest_of_word: String = chars.collect();
-
-    format!("{}{}ay", rest_of_word, consonant_cluster)
+    
+    // If no vowel is found, move the entire word and add 'ay'
+    if first_vowel_pos == 0 {
+        return format!("{}ay", text);
+    }
+    
+    // Build the resulting string
+    let mut result = String::new();
+    
+    // Add the part of the word starting from the first vowel
+    for i in first_vowel_pos..len {
+        result.push(chars[i]);
+    }
+    
+    // Add the consonants that were at the beginning
+    for i in 0..first_vowel_pos {
+        result.push(chars[i]);
+    }
+    
+    // Add 'ay' at the end
+    result.push_str("ay");
+    
+    result
 }
