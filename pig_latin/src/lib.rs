@@ -1,27 +1,34 @@
 pub fn pig_latin(text: &str) -> String {
     let vowels = ['a', 'e', 'i', 'o', 'u'];
-    let mut chars = text.chars().collect::<Vec<_>>();
-    let mut consonant_cluster = Vec::new();
-    let mut i = 0;
-    
-    while i < chars.len() {
-        let c = chars[i].to_ascii_lowercase();
-        if vowels.contains(&c) {
+    let mut chars = text.chars().peekable();
+    let mut consonant_cluster = String::new();
+
+    // Check if the word starts with a vowel
+    if let Some(&first_char) = chars.peek() {
+        if vowels.contains(&first_char.to_ascii_lowercase()) {
+            return format!("{}ay", text);
+        }
+    }
+
+    // Collect the consonant cluster
+    while let Some(&c) = chars.peek() {
+        let lower_c = c.to_ascii_lowercase();
+        if vowels.contains(&lower_c) {
             break;
         }
-        consonant_cluster.push(chars[i]);
-        i += 1;
+        consonant_cluster.push(chars.next().unwrap());
         // Check for "qu" case
-        if i < chars.len() && c == 'q' && chars[i].to_ascii_lowercase() == 'u' {
-            consonant_cluster.push(chars[i]);
-            i += 1;
+        if consonant_cluster.ends_with('q') || consonant_cluster.ends_with('Q') {
+            if let Some(&next_char) = chars.peek() {
+                if next_char.to_ascii_lowercase() == 'u' {
+                    consonant_cluster.push(chars.next().unwrap());
+                }
+            }
         }
     }
-    
-    if consonant_cluster.is_empty() {
-        format!("{}ay", text)
-    } else {
-        let rest = &text[i..];
-        format!("{}{}ay", rest, consonant_cluster.iter().collect::<String>())
-    }
+
+    // The rest of the word after the consonant cluster
+    let rest_of_word: String = chars.collect();
+
+    format!("{}{}ay", rest_of_word, consonant_cluster)
 }
