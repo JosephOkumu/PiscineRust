@@ -4,4 +4,4 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-lalgebra_scalar = { path = "../path_to_lalgebra_scalar" }
+lalgebra_scalar = { path = "../lalgebra_scalar"}
