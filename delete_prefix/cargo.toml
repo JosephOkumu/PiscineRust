@@ -1,7 +1,0 @@
-[package]
-name = "delete_prefix_project"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-delete_prefix = { path = "/jail/solutions/delete_prefix" }
